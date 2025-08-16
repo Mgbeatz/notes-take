@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Notepad</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h2>📝 My Notepad</h2>
+        <div class="buttons">
+            <button onclick="saveNote()">💾 Save</button>
+            <button onclick="exportNote()">⬇ Export</button>
+            <input type="file" id="fileInput" accept=".html" style="display:none">
+            <button onclick="document.getElementById('fileInput').click()">⬆ Import</button>
+            <button onclick="toggleDarkMode()">🌙 Dark Mode</button>
+        </div>
+    </header>
+
+    <div class="toolbar">
+        <button onclick="format('bold')"><b>B</b></button>
+        <button onclick="format('italic')"><i>I</i></button>
+        <button onclick="format('underline')"><u>U</u></button>
+
+        <select onchange="changeFont(this.value)">
+            <option value="Arial">Arial</option>
+            <option value="Courier New">Courier New</option>
+            <option value="Times New Roman">Times New Roman</option>
+            <option value="Verdana">Verdana</option>
+        </select>
+
+        <select onchange="changeFontSize(this.value)">
+            <option value="3">Normal</option>
+            <option value="1">Small</option>
+            <option value="5">Large</option>
+            <option value="7">Huge</option>
+        </select>
+    </div>
+
+    <div id="note" contenteditable="true" placeholder="Start typing..."></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
